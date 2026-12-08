@@ -163,6 +163,19 @@ h1, h2, h3, h4, p, figure { margin: 0; }
 .material-card-body > p { font-size: 14px; color: var(--muted); line-height: 1.85; margin-top: 12px; margin-bottom: 25px; }
 .store-link { margin-top: auto; text-align: center; border: 1px solid #d9cbb7; border-radius: 5px; min-height: 42px; display: grid; place-items: center; font-size: 14px; font-weight: 600; color: #6c5031; padding: 11px; transition: background .15s; }
 .store-link:hover { background: #f0e7d8; border-color: #ba9970; }
+.material-actions { margin-top: auto; display: grid; gap: 8px; }
+.material-share { min-width: 0; border: 1px solid #d9cbb7; border-radius: 5px; color: #6c5031; }
+.material-share summary { min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px; cursor: pointer; font-size: 14px; font-weight: 600; list-style: none; }
+.material-share summary::-webkit-details-marker { display: none; }
+.material-share summary:hover { background: #f0e7d8; }
+.material-share[open] summary { border-bottom: 1px solid #d9cbb7; }
+.share-options { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; }
+.share-options a, .share-options button { flex: 1 1 100px; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 8px; border: 0; border-radius: 4px; background: #f0e7d8; color: #5f472d; font: inherit; font-size: 13px; cursor: pointer; }
+.share-options a:hover, .share-options button:hover { background: #e4d6c1; }
+.share-feedback { font-size: 12px; line-height: 1.6; margin: 0; padding: 0 12px 10px; }
+.share-feedback:empty { display: none; }
+.share-manual { display: grid; gap: 5px; padding: 0 12px 12px; font-size: 12px; }
+.share-manual input { width: 100%; min-width: 0; min-height: 40px; padding: 8px; border: 1px solid #ba9970; border-radius: 4px; background: #fff; color: #433323; font: inherit; }
 .empty-state { padding: 50px 20px; border: 1px dashed #cfc2ac; border-radius: 8px; text-align: center; margin-top: 20px; color: #78654e; }
 .empty-state > svg { margin-bottom: 17px; }
 .empty-state h3 { font: 400 25px Georgia, serif; margin-bottom: 13px; }

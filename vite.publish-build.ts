@@ -29,6 +29,16 @@ export async function promotePublishBuild(candidate: string, dist: string) {
   if (!files.includes('index.html')) throw new Error('A versão gerada não contém index.html.');
   // Keep the old entry point usable until every new asset has been copied.
   files.sort((left, right) => Number(left === 'index.html') - Number(right === 'index.html') || left.localeCompare(right));
+  let staleSharedPages: string[] = [];
+  try {
+    const previousSharedFiles = await buildFiles(path.join(dist, 'r'));
+    staleSharedPages = previousSharedFiles
+      .filter(filename => /^[a-zA-Z0-9_-]+[\\/]index\.html$/.test(filename))
+      .map(filename => path.join('r', filename))
+      .filter(filename => !files.includes(filename));
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+  }
   const backup = await fs.mkdtemp(path.join(tmpdir(), 'elden-publish-backup-'));
   const changed: { destination: string; previous?: string }[] = [];
   let retainBackup = false;
@@ -47,6 +57,14 @@ export async function promotePublishBuild(candidate: string, dist: string) {
       await fs.mkdir(path.dirname(destination), { recursive: true });
       changed.push({ destination, previous: existed ? previous : undefined });
       await fs.copyFile(path.join(candidate, filename), destination);
+    }
+    for (const filename of staleSharedPages) {
+      const destination = path.join(dist, filename);
+      const previous = path.join(backup, filename);
+      await fs.mkdir(path.dirname(previous), { recursive: true });
+      await fs.copyFile(destination, previous);
+      changed.push({ destination, previous });
+      await fs.unlink(destination);
     }
     // Retain old hashed assets so already-open pages can finish loading them.
   } catch (error) {

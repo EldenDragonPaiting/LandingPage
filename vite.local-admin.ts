@@ -2,8 +2,8 @@ import { createHash, randomUUID } from 'node:crypto';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import type { Connect, Plugin, ViteDevServer } from 'vite';
-import type { Course, CoursePoster, StudioContent } from './src/types/studio';
-import { validateStudioContent } from './src/lib/catalog';
+import type { Course, CoursePoster, Material, StudioContent } from './src/types/studio';
+import { isExternalUrl, validateStudioContent } from './src/lib/catalog';
 import { createPublishBuild } from './vite.publish-build';
 
 const BODY_LIMIT = 12 * 1024 * 1024;
@@ -102,7 +102,7 @@ function installLocalAdmin(server: ViteDevServer): Connect.NextHandleFunction {
     }
 
     if (isAdminPage && (request.method === 'GET' || request.method === 'HEAD')) {
-      const html = await server.transformIndexHtml('/admin', `<!doctype html><html lang="pt-BR"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="robots" content="noindex,nofollow"/><title>Editar cursos · Elden Dragon Studio</title></head><body><div id="root"></div><script type="module" src="/src/admin/index.tsx"></script></body></html>`);
+      const html = await server.transformIndexHtml('/admin', `<!doctype html><html lang="pt-BR"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="robots" content="noindex,nofollow"/><title>Admin · Elden Dragon Studio</title></head><body><div id="root"></div><script type="module" src="/src/admin/index.tsx"></script></body></html>`);
       response.statusCode = 200;
       response.setHeader('Content-Type', 'text/html; charset=utf-8');
       response.setHeader('Cache-Control', 'no-store');
@@ -121,6 +121,79 @@ function installLocalAdmin(server: ViteDevServer): Connect.NextHandleFunction {
       if (url.pathname === '/__local_admin/studio' && request.method === 'GET') {
         const studio = JSON.parse(await fs.readFile(studioPath, 'utf8')) as StudioContent;
         return sendJson(response, 200, { studio });
+      }
+
+      const materialMatch = url.pathname.match(/^\/__local_admin\/materials(?:\/([^/]+))?$/);
+      if (materialMatch) {
+        if (request.method === 'DELETE' && materialMatch[1]) {
+          const id = decodeURIComponent(materialMatch[1]);
+          const studio = JSON.parse(await fs.readFile(studioPath, 'utf8')) as StudioContent;
+          const items = studio.materials.items.filter(item => item.id !== id);
+          if (items.length === studio.materials.items.length) return sendJson(response, 404, { error: 'Produto não encontrado.' });
+          const nextStudio: StudioContent = { ...studio, materials: { ...studio.materials, items } };
+          const errors = validateStudioContent(nextStudio);
+          if (errors.length) return sendJson(response, 400, { error: errors.join('\n') });
+          await writeJsonAtomically(studioPath, nextStudio);
+          try {
+            await createPublishBuild(root);
+            return sendJson(response, 200, { saved: true, built: true, studio: nextStudio });
+          } catch (error) {
+            const detail = error instanceof Error ? error.message : 'Erro desconhecido.';
+            return sendJson(response, 500, { saved: true, built: false, studio: nextStudio, error: `O produto foi excluído dos dados locais, mas não foi possível gerar a versão para publicação. ${detail}` });
+          }
+        }
+        const creating = !materialMatch[1];
+        if (request.method !== (creating ? 'POST' : 'PUT')) return sendJson(response, 405, { error: 'Método não permitido.' });
+        const body = await readJsonBody(request) as Partial<Record<keyof Material | 'newCategoryName', unknown>> | null;
+        if (typeof body?.url !== 'string' || !isExternalUrl(body.url.trim())) {
+          return sendJson(response, 400, { error: 'Informe um link HTTPS válido, sem usuário ou senha.' });
+        }
+        const productUrl = body.url.trim();
+        const id = creating ? undefined : decodeURIComponent(materialMatch[1]);
+        const studio = JSON.parse(await fs.readFile(studioPath, 'utf8')) as StudioContent;
+        if (!creating && !studio.materials.items.some(item => item.id === id)) return sendJson(response, 404, { error: 'Produto não encontrado.' });
+        let newProduct: Material | undefined;
+        const categories = [...studio.materials.categories];
+        if (creating) {
+          if ([body.name, body.store, body.description, body.category].some(value => typeof value !== 'string' || !value.trim())) {
+            return sendJson(response, 400, { error: 'Informe nome, loja, descrição e categoria do produto.' });
+          }
+          const name = (body.name as string).trim();
+          let category = (body.category as string).trim();
+          if (category === '__other__') {
+            if (typeof body.newCategoryName !== 'string' || !body.newCategoryName.trim()) {
+              return sendJson(response, 400, { error: 'Informe o nome da outra categoria.' });
+            }
+            const categoryName = body.newCategoryName.trim();
+            const normalizeName = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+            const existingCategory = categories.find(item => normalizeName(item.name) === normalizeName(categoryName));
+            category = existingCategory?.id ?? `categoria-${safeSlug(categoryName)}-${randomUUID()}`;
+            if (!existingCategory) categories.push({ id: category, name: categoryName });
+          }
+          if (!categories.some(item => item.id === category)) {
+            return sendJson(response, 400, { error: 'Selecione uma categoria cadastrada.' });
+          }
+          newProduct = { id: `${safeSlug(name)}-${randomUUID()}`, name, store: (body.store as string).trim(),
+            description: (body.description as string).trim(), category, url: productUrl };
+        }
+        if (studio.materials.items.some(item => item.id !== id && item.url.trim() === productUrl)) {
+          return sendJson(response, 409, { error: 'Este link já está cadastrado em outro produto.' });
+        }
+        const nextStudio: StudioContent = {
+          ...studio,
+          materials: { ...studio.materials, categories, items: newProduct ? [...studio.materials.items, newProduct]
+            : studio.materials.items.map(item => item.id === id ? { ...item, url: productUrl } : item) },
+        };
+        const errors = validateStudioContent(nextStudio);
+        if (errors.length) return sendJson(response, 400, { error: errors.join('\n') });
+        await writeJsonAtomically(studioPath, nextStudio);
+        try {
+          await createPublishBuild(root);
+          return sendJson(response, 200, { saved: true, built: true, studio: nextStudio });
+        } catch (error) {
+          const detail = error instanceof Error ? error.message : 'Erro desconhecido.';
+          return sendJson(response, 500, { saved: true, built: false, studio: nextStudio, error: `O link foi salvo, mas não foi possível gerar a versão para publicação. ${detail}` });
+        }
       }
 
       const match = url.pathname.match(/^\/__local_admin\/courses(?:\/([^/]+))?$/);

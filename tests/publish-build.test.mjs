@@ -27,6 +27,10 @@ try {
   await fs.writeFile(path.join(candidate, 'assets/01-added.js'), 'added asset');
   const blocked = path.join(candidate, 'assets/02-blocked.js');
   await fs.writeFile(blocked, 'last asset');
+  await fs.mkdir(path.join(dist, 'r/removed-product'), { recursive: true });
+  await fs.writeFile(path.join(dist, 'r/removed-product/index.html'), 'old seller redirect');
+  await fs.mkdir(path.join(candidate, 'r/kept-product'), { recursive: true });
+  await fs.writeFile(path.join(candidate, 'r/kept-product/index.html'), 'current seller redirect');
   const copyFile = fs.copyFile;
   try {
     fs.copyFile = async (from, to, ...options) => {
@@ -40,6 +44,7 @@ try {
   assert.equal(await fs.readFile(path.join(dist, 'index.html'), 'utf8'), 'previous entry');
   assert.equal(await fs.readFile(path.join(dist, 'assets/00-existing.js'), 'utf8'), 'previous asset');
   await assert.rejects(fs.stat(path.join(dist, 'assets/01-added.js')), { code: 'ENOENT' });
+  assert.equal(await fs.readFile(path.join(dist, 'r/removed-product/index.html'), 'utf8'), 'old seller redirect');
   console.log('PASS a failed copy restores overwritten files and removes partial new assets');
 
   try {
@@ -57,6 +62,9 @@ try {
   assert.equal(await fs.readFile(path.join(dist, 'index.html'), 'utf8'), 'new entry');
   assert.equal(await fs.readFile(path.join(dist, 'assets/00-existing.js'), 'utf8'), 'new asset');
   console.log('PASS the entry point is published only after all resources are available');
+  await assert.rejects(fs.stat(path.join(dist, 'r/removed-product/index.html')), { code: 'ENOENT' });
+  assert.equal(await fs.readFile(path.join(dist, 'r/kept-product/index.html'), 'utf8'), 'current seller redirect');
+  console.log('PASS publishing removes stale product redirects without removing current shared pages');
 } finally {
   if (path.dirname(path.resolve(fixture)) !== parent || !path.basename(fixture).startsWith('elden-publish-test-')) {
     throw new Error('Refusing to remove a directory outside the test fixture.');

@@ -3,6 +3,7 @@ import { ArrowLeft, Clock3, ImagePlus, MapPin, Plus, Save, Trash2 } from 'lucide
 import type { Course, CoursePoster, StudioContent } from '../types/studio';
 import { formatCourseDate, formatDateInput, parseDateInput } from '../lib/catalog';
 import { DateField } from './DateField';
+import { ProductLinksAdmin } from './ProductLinksAdmin';
 
 type Editor = {
   courseId?: string;
@@ -99,6 +100,7 @@ async function parseResponse(response: Response) {
 
 export function LocalAdmin() {
   const [studio, setStudio] = useState<StudioContent>();
+  const [section, setSection] = useState<'courses' | 'products'>('courses');
   const [editor, setEditor] = useState<Editor>();
   const [bannerPreview, setBannerPreview] = useState('');
   const [loading, setLoading] = useState(true);
@@ -111,7 +113,7 @@ export function LocalAdmin() {
       .then(parseResponse)
       .then(result => {
         if (active && result.studio) setStudio(result.studio);
-        else if (active) setNotice({ text: result.error ?? 'Não foi possível carregar os cursos.', error: true });
+        else if (active) setNotice({ text: result.error ?? 'Não foi possível carregar o cadastro.', error: true });
       })
       .catch(() => active && setNotice({ text: 'Não foi possível conectar ao painel local. Confira se o servidor de desenvolvimento está ativo.', error: true }))
       .finally(() => active && setLoading(false));
@@ -259,11 +261,16 @@ export function LocalAdmin() {
     setEditor(current => current ? { ...current, [key]: value } : current);
   }
 
-  if (loading) return <main className="local-admin"><div className="local-admin-shell"><p>Carregando os cursos…</p></div></main>;
-  if (!studio) return <main className="local-admin"><div className="local-admin-shell"><h1>Painel local de cursos</h1><p className="admin-notice is-error">{notice?.text ?? 'Não foi possível carregar o cadastro.'}</p></div></main>;
+  if (loading) return <main className="local-admin"><div className="local-admin-shell"><p>Carregando o cadastro…</p></div></main>;
+  if (!studio) return <main className="local-admin"><div className="local-admin-shell"><h1>Painel local</h1><p className="admin-notice is-error">{notice?.text ?? 'Não foi possível carregar o cadastro.'}</p></div></main>;
 
   return <main className="local-admin">
     <div className="local-admin-shell">
+      <nav className="admin-sections" aria-label="Seções do painel">
+        <button type="button" aria-current={section === 'courses' ? 'page' : undefined} disabled={saving} onClick={() => { setSection('courses'); setNotice(undefined); }}>Cursos</button>
+        <button type="button" aria-current={section === 'products' ? 'page' : undefined} disabled={saving} onClick={() => { closeEditor(); setSection('products'); setNotice(undefined); }}>Produtos</button>
+      </nav>
+      {section === 'products' ? <ProductLinksAdmin studio={studio} onSaved={setStudio} onBusyChange={setSaving} /> : <>
       <header className="admin-header">
         <div><p className="admin-eyebrow">ELDEN DRAGON STUDIO · AMBIENTE LOCAL</p><h1>{editor ? (editor.courseId ? 'Editar curso' : 'Adicionar curso') : 'Cursos cadastrados'}</h1><p>Altere os cursos e gere a versão pronta para publicar.</p></div>
         {editor ? <button className="admin-button admin-button-quiet" type="button" onClick={closeEditor} disabled={saving}><ArrowLeft size={17} />Voltar à lista</button> : <button className="admin-button admin-button-primary" type="button" onClick={openNew} disabled={saving}><Plus size={18} />Adicionar mais cursos</button>}
@@ -302,6 +309,7 @@ export function LocalAdmin() {
         </tbody></table></div> : <div className="admin-empty"><p>Nenhum curso cadastrado ainda.</p><button className="admin-button admin-button-primary" type="button" onClick={openNew}><Plus size={17} />Adicionar mais cursos</button></div>}
         <aside className="admin-publish-note"><strong>Publicação</strong><p>Ao salvar ou excluir um curso, a prévia local e a pasta <code>dist/</code> são atualizadas. A publicação no GitHub ou na Cloudflare continua manual.</p></aside>
       </section>}
+      </>}
       <footer className="admin-footer"><span>Os dados são salvos no projeto local.</span><span>As alterações em dist/ ficam prontas para publicação manual.</span></footer>
     </div>
   </main>;

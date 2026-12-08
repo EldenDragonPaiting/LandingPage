@@ -4,7 +4,7 @@ import ts from 'typescript';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createRequire } from 'node:module';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runInNewContext } from 'node:vm';
@@ -94,7 +94,7 @@ function loadComponent(relativePath) {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX },
   }).outputText;
   runInNewContext(code, { exports, URL, require: id => id.startsWith('.')
-    ? loadComponent(resolve(dirname(filename), id + (id.endsWith('.tsx') || id.endsWith('.ts') ? '' : '.ts')))
+    ? loadComponent(resolve(dirname(filename), id + (id.endsWith('.tsx') || id.endsWith('.ts') ? '' : existsSync(resolve(dirname(filename), `${id}.tsx`)) ? '.tsx' : '.ts')))
     : require(id),
   });
   return exports;
@@ -103,6 +103,14 @@ const { Materials } = loadComponent('../src/components/Materials.tsx');
 const { Courses } = loadComponent('../src/components/Courses.tsx');
 const { Hero } = loadComponent('../src/components/Hero.tsx');
 const studio = JSON.parse(await readFile(new URL('../src/data/studio.json', import.meta.url), 'utf8'));
+check('every product exposes WhatsApp and copy controls while keeping its original purchase link', () => {
+  const html = renderToStaticMarkup(createElement(Materials, { content: studio.materials }));
+  const count = catalog.uniqueMaterials(studio.materials.items).length;
+  assert.equal((html.match(/<summary[\s\S]*?>[\s\S]*?Compartilhar[\s\S]*?<\/summary>/g) ?? []).length, count);
+  assert.equal((html.match(/>Copiar link<\/button>/g) ?? []).length, count);
+  assert.equal((html.match(/>WhatsApp<\/a>/g) ?? []).length, count);
+  assert.equal((html.match(/class="store-link"/g) ?? []).length, count);
+});
 check('configured empty categories remain selectable beside populated categories', () => {
   const content = { ...studio.materials, categories: [...studio.materials.categories, { id: 'empty', name: 'Sem materiais' }] };
   const html = renderToStaticMarkup(createElement(Materials, { content }));

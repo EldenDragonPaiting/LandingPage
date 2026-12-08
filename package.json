@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit -p tsconfig.app.json && vite build",
     "preview": "vite preview",
-    "test": "node tests/catalog.test.mjs"
+    "test": "node tests/catalog.test.mjs && node tests/material-sharing.test.mjs"
   },
   "dependencies": {
     "framer-motion": "^12.10.5",

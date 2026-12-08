@@ -35,6 +35,16 @@ O Vite também verifica datas, valores, links, categorias e IDs únicos antes de
 
 ## Editar conteúdo
 
+Durante a execução local (`npm run dev` ou F5), abra **`/admin`**. O painel tem as seções **Cursos** e **Produtos**. Em **Produtos**, busque pelo nome ou loja, clique em **Editar link**, cole a URL HTTPS completa e use **Salvar e gerar versão para publicação**. O salvamento preserva o ID e os demais dados do produto, atualiza `src/data/studio.json` e gera `dist/`, incluindo o novo destino do link de compartilhamento. Links inválidos ou já usados por outro produto são recusados. **Cancelar** descarta a edição.
+
+Publique a pasta `dist/` atualizada para aplicar a mudança no site público. O painel administrativo está disponível apenas no servidor local de desenvolvimento.
+
+Para cadastrar um produto, use **Produtos → Adicionar Produto**, preencha nome, loja, categoria, descrição e URL, e salve. O painel cria um ID próprio, acrescenta o card ao catálogo e gera sua página de compartilhamento em `dist/r/`. O novo card usa o ícone ilustrativo da categoria. Links já cadastrados são recusados.
+
+Os seletores **Loja** e **Categoria** oferecem **Outro** para informar um nome diferente. A loja e a categoria são salvas com o produto e ficam disponíveis nos próximos cadastros. Categorias com o mesmo nome, desconsiderando acentos e maiúsculas, são reutilizadas.
+
+Para remover um material, use **Produtos → Excluir** na linha do item e confirme. O painel remove o cadastro, atualiza a prévia e gera `dist/`, retirando também a página de redirecionamento do produto excluído. As categorias são preservadas. Publique a pasta atualizada para aplicar a exclusão ao site público e desativar o link compartilhado.
+
 O arquivo principal é **`src/data/studio.json`**:
 
 - `brand`: nome, descrição e perfil do Instagram.
@@ -66,6 +76,16 @@ Sorocaba usa o [formulário de inscrições](https://docs.google.com/forms/d/e/1
 ### Link de Materiais
 
 O catálogo atualizado contém **42 cards com URLs distintas**: 8 do Mercado Livre, 1 da Bangstore e 33 da Amazon. Os nomes, categorias, links e imagens estão no [registro de manutenção](docs/MANUTENCAO_LANDING_PAGE.md). O kit aerógrafo aparece apenas com o link mais recente. Os preços dos produtos não são exibidos e não há comparação de ofertas.
+
+### Compartilhar produtos
+
+Cada material tem **Compartilhar**, com as opções **WhatsApp** e **Copiar link**. O WhatsApp prepara uma mensagem com nome, loja, link e aviso de afiliado; o envio é feito pela pessoa. Copiar link guarda apenas o endereço individual. Se o navegador bloquear a cópia, aparece um campo selecionável para copiar manualmente.
+
+O link usa o domínio público da página aberta, com o caminho `/r/<id-do-material>/`. Na prévia local (`127.0.0.1`, `localhost` ou `::1`), usa **`https://elden-dragon-studio.pages.dev`**, configurado em **`src/data/site.ts`**, para que o endereço possa ser acessado por outras pessoas e pelo WhatsApp. Atualize esse arquivo ao trocar o domínio público. Por exemplo, `/r/pincel-keramik/` abre o endereço cadastrado em `materials.items[].url`, preservando todos os parâmetros de afiliado. O navegador redireciona imediatamente à loja, sem carregar a landing page; com JavaScript desativado, há redirecionamento automático e um link de reserva. O destino final de URLs encurtadas continua sendo definido pela loja.
+
+O build gera **`dist/r/<id>/index.html`** para cada produto, com nome, descrição, loja e imagem nos metadados Open Graph. Publique a pasta `dist` completa, incluindo `r`. Não edite os arquivos gerados: atualize o JSON e execute `npm run build`. Mantenha os IDs dos materiais para preservar links já compartilhados. Produtos removidos em um build novo deixam de ter página; o `r/404.html` informa link indisponível. O [Cloudflare Pages usa essa página por diretório antes do fallback da aplicação](https://developers.cloudflare.com/pages/configuration/serving-pages/).
+
+Os dados para a prévia ficam no HTML, sem depender da execução de React, com URL pública do produto e imagem absoluta. A exibição efetiva de foto e título depende do aplicativo de mensagens, de seu cache e do acesso à imagem externa. Confira a prévia do WhatsApp depois da publicação. A prévia local avisa para publicar a nova versão antes de enviar o link: mudar o endereço no texto não atualiza o site público. O texto usa título em negrito, loja, endereço em linha separada e aviso curto de afiliado em itálico. Não inclui preços nem descontos, pois não estão cadastrados no catálogo.
 
 ## Publicar no GitHub e Cloudflare Pages
 

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Brush, LampDesk, Layers3, PackageOpen, Paintbrush, Palette, Search, ShieldCheck, X } from 'lucide-react';
 import type { StudioContent } from '../types/studio';
 import { filterMaterials, uniqueMaterials } from '../lib/catalog';
+import { MaterialShare } from './MaterialShare';
 
 const categoryIcons = { tintas: Palette, pinceis: Brush, equipamentos: LampDesk, cenarios: Layers3, acessorios: PackageOpen };
 
@@ -27,7 +28,7 @@ export function Materials({ content }: { content: StudioContent['materials'] }) 
                 {item.image ? <img src={item.image.src} alt={item.image.alt} width={item.image.width} height={item.image.height} loading="lazy" /> : <><span className="art-ring art-ring-outer" /><span className="art-ring art-ring-inner" /><Icon className="material-icon" size={56} strokeWidth={1.05} aria-hidden="true" /><span className="art-spark">✦</span></>}
                 <span className="material-type">{categoryName}</span>
               </div>
-              <div className="material-card-body"><span className="store-name">{item.store}</span><h3>{item.name}</h3><p>{item.description}</p><a className="store-link" href={item.url} target="_blank" rel="sponsored noopener noreferrer" aria-label={`Ver ${item.name}: ${item.store} (abre em nova aba)`}>{item.store === 'Mercado Livre' ? 'Ver no Mercado Livre' : `Ver na ${item.store}`}</a></div>
+              <div className="material-card-body"><span className="store-name">{item.store}</span><h3>{item.name}</h3><p>{item.description}</p><div className="material-actions"><a className="store-link" href={item.url} target="_blank" rel="sponsored noopener noreferrer" aria-label={`Ver ${item.name}: ${item.store} (abre em nova aba)`}>{item.store === 'Mercado Livre' ? 'Ver no Mercado Livre' : `Ver na ${item.store}`}</a><MaterialShare item={item} /></div></div>
             </article>;
           })}
         </div>
