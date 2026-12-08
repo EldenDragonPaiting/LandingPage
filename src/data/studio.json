@@ -1,0 +1,751 @@
+{
+  "brand": {
+    "name": "Elden Dragon Studio",
+    "instagramUrl": "https://www.instagram.com/eldendragonstudio/",
+    "instagramHandle": "@eldendragonstudio",
+    "description": "Pintura de miniaturas, aprendizado e inspiração para criar."
+  },
+  "hero": {
+    "eyebrow": "MINIATURAS. PINCÉIS. POSSIBILIDADES.",
+    "description": "Um universo de pequenas criações. Aprenda a dar vida às suas miniaturas e encontre materiais para a sua próxima pintura.",
+    "images": [
+      {
+        "src": "/images/workshop-miniaturas.jpeg",
+        "label": "Sorocaba",
+        "alt": "Cartaz do Workshop de Pintura de Miniaturas para iniciantes em Sorocaba, com materiais inclusos e investimento de R$ 160.",
+        "width": 940,
+        "height": 788,
+        "courseId": "workshop-pintura-miniaturas-dezembro-2026"
+      },
+      {
+        "src": "/images/workshop-miniaturas-sao-paulo.jpg",
+        "label": "São Paulo",
+        "alt": "Cartaz do Workshop de Pintura de Miniaturas na Arena BG em São Paulo, com materiais inclusos e investimento de R$ 180.",
+        "width": 928,
+        "height": 1152,
+        "courseId": "workshop-pintura-miniaturas-sao-paulo-dezembro-2026"
+      }
+    ]
+  },
+  "courses": [
+    {
+      "id": "workshop-pintura-miniaturas-dezembro-2026",
+      "title": "Workshop de Pintura de Miniaturas · Sorocaba",
+      "subtitle": "Sua primeira miniatura, com orientação em cada pincelada.",
+      "date": "2026-12-13",
+      "startTime": "14:00",
+      "endTime": "18:00",
+      "location": "Mancha Ateliê · Sorocaba/SP",
+      "address": "Rua Duque de Caxias, 345 — Vila Leão, Sorocaba/SP · CEP 18040-425",
+      "audience": "Para iniciantes",
+      "price": 160,
+      "deposit": 50,
+      "depositDeadline": "2026-12-05",
+      "enrollmentUrl": "https://docs.google.com/forms/d/e/1FAIpQLSdlketXroDLqijbhqzUBbjeNkKtvH9fit9c7W2gjDfBQ-9rfQ/viewform",
+      "enrollmentLabel": "Inscrições",
+      "content": [
+        "Teoria básica: base coating e cel shading.",
+        "Prática na miniatura, com acompanhamento individual do progresso e espaço para tirar dúvidas."
+      ],
+      "objectives": [
+        "Aprender o básico para pintar suas miniaturas com autonomia.",
+        "Receber mentoria sobre o que comprar para começar."
+      ],
+      "included": [
+        "Uma miniatura individual para pintar na aula e levar para casa.",
+        "Um pincel individual utilizado na aula, também seu para levar.",
+        "Tintas disponibilizadas para a prática em sala."
+      ],
+      "materialNotice": "Não precisa trazer nenhum material. É só chegar com vontade de criar."
+    },
+    {
+      "id": "workshop-pintura-miniaturas-sao-paulo-dezembro-2026",
+      "title": "Workshop de Pintura de Miniaturas · São Paulo",
+      "subtitle": "Na Arena BG, ao lado do metrô Sacomã. Um encontro para começar a pintar com acompanhamento.",
+      "date": "2026-12-20",
+      "startTime": "14:30",
+      "endTime": "19:00",
+      "location": "Arena BG · São Paulo/SP",
+      "address": "Rua Lino Coutinho, 1791 — Ipiranga, São Paulo/SP · CEP 04207-002 · Ao lado do metrô Sacomã",
+      "audience": "Para iniciantes",
+      "price": 180,
+      "deposit": 70,
+      "depositDeadline": "2026-12-12",
+      "enrollmentUrl": "",
+      "enrollmentLabel": "Inscrições",
+      "content": [
+        "Teoria básica: base coating e cel shading.",
+        "Prática na miniatura, com acompanhamento individual do progresso e espaço para tirar dúvidas."
+      ],
+      "objectives": [
+        "Aprender o básico para pintar suas miniaturas com autonomia.",
+        "Receber mentoria sobre o que comprar para começar."
+      ],
+      "included": [
+        "Uma miniatura individual para pintar na aula e levar para casa.",
+        "Um pincel individual utilizado na aula, também seu para levar.",
+        "Tintas disponibilizadas para a prática em sala."
+      ],
+      "materialNotice": "Não precisa trazer nenhum material. As tintas para a prática em sala também estão inclusas."
+    }
+  ],
+  "materials": {
+    "title": "Link de Materiais",
+    "description": "Da preparação aos últimos detalhes: encontre materiais para montar sua bancada e continuar pintando.",
+    "disclosure": "Alguns links são de afiliados. O Elden Dragon Studio pode receber uma comissão pelas compras realizadas por eles. Preços, frete e disponibilidade devem ser consultados na loja.",
+    "amazonDisclosure": "Os links da Amazon direcionam você à loja para consultar o produto.",
+    "categories": [
+      {
+        "id": "tintas",
+        "name": "Tintas e preparação"
+      },
+      {
+        "id": "pinceis",
+        "name": "Pincéis"
+      },
+      {
+        "id": "equipamentos",
+        "name": "Equipamentos"
+      },
+      {
+        "id": "cenarios",
+        "name": "Cenários"
+      },
+      {
+        "id": "acessorios",
+        "name": "Acessórios"
+      }
+    ],
+    "items": [
+      {
+        "id": "aerografo-compressor-oferta-2",
+        "name": "Kit aerógrafo com compressor",
+        "description": "Kit aerógrafo profissional de dupla ação com compressor bivolt da WWSoldas.",
+        "category": "equipamentos",
+        "store": "Mercado Livre",
+        "url": "https://meli.la/1nZLsti",
+        "image": {
+          "src": "https://http2.mlstatic.com/D_Q_NP_2X_861095-MLA109631552319_032026-V.webp",
+          "alt": "Kit aerógrafo profissional de dupla ação com compressor bivolt da WWSoldas",
+          "width": 640,
+          "height": 640
+        }
+      },
+      {
+        "id": "tintas-acrilex-bangstore",
+        "name": "Tintas Acrilex",
+        "description": "A seleção de produtos Acrilex na Bangstore para explorar cores e materiais de pintura.",
+        "category": "tintas",
+        "store": "Bangstore",
+        "url": "https://www.bangstoretintas.com.br/acrilex",
+        "image": {
+          "src": "https://cdn.awsli.com.br/600x450/2571/2571144/produto/253330877/519-lh47k8vqym.png",
+          "alt": "Tinta Acrílica branca Acrilex em frasco de 60 ml",
+          "width": 600,
+          "height": 450
+        }
+      },
+      {
+        "id": "grama-cenarios",
+        "name": "Grama para cenários e bases",
+        "description": "Tufos de grama em verde-claro para compor cenários e bases de miniaturas.",
+        "category": "cenarios",
+        "store": "Mercado Livre",
+        "url": "https://meli.la/1SYWbTM",
+        "image": {
+          "src": "https://http2.mlstatic.com/D_Q_NP_2X_959735-CBT119452090738_112026-V.webp",
+          "alt": "Tufos de grama verde-claro para cenários de miniaturas",
+          "width": 640,
+          "height": 640
+        }
+      },
+      {
+        "id": "papel-assalight",
+        "name": "Papel Assalight Wyda",
+        "description": "Kit com três rolos de papel Assalight Premium de 3 metros. Confira as especificações na loja.",
+        "category": "acessorios",
+        "store": "Mercado Livre",
+        "url": "https://meli.la/2TBLdUK",
+        "image": {
+          "src": "https://http2.mlstatic.com/D_Q_NP_2X_808020-MLA100120692225_122025-V.webp",
+          "alt": "Três rolos de papel Assalight Premium Wyda",
+          "width": 640,
+          "height": 640
+        }
+      },
+      {
+        "id": "kit-acrilex",
+        "name": "Kit de pintura Acrilex · 25 cores",
+        "description": "Kit de pintura para iniciantes, com 25 cores, indicado no anúncio para miniaturas em resina e PLA.",
+        "category": "tintas",
+        "store": "Mercado Livre",
+        "url": "https://meli.la/1oiyaXt",
+        "image": {
+          "src": "https://http2.mlstatic.com/D_Q_NP_2X_677938-MLB110123767696_042026-V.webp",
+          "alt": "Kit de pintura Acrilex para iniciantes, com 25 cores para miniaturas",
+          "width": 640,
+          "height": 640
+        }
+      },
+      {
+        "id": "luminaria-lupa",
+        "name": "Luminária com lupa de bancada",
+        "description": "Luminária com lupa para mesa ou bancada. Consulte a disponibilidade do anúncio na loja.",
+        "category": "equipamentos",
+        "store": "Mercado Livre",
+        "url": "https://meli.la/2y5WzuD",
+        "image": {
+          "src": "https://http2.mlstatic.com/D_Q_NP_2X_992554-MLA99443237184_112025-V-luminaria-lupa-estetica-profissional-ring-light-mesa-bancada-cor-branco-nano-bateria-127220v.webp",
+          "alt": "Luminária branca de bancada com lupa e iluminação",
+          "width": 640,
+          "height": 640
+        }
+      },
+      {
+        "id": "luminaria-120-led",
+        "name": "Luminária com lupa · 120 LEDs",
+        "description": "Lupa com iluminação de mesa para acompanhar trabalhos com pequenos detalhes.",
+        "category": "equipamentos",
+        "store": "Mercado Livre",
+        "url": "https://meli.la/26mnJg4",
+        "image": {
+          "src": "https://http2.mlstatic.com/D_NQ_NP_616502-MLU77964584386_082024-F-lupa-luminaria-profissional-de-mesa-com-120-leds-smd-aumento-5x-braco-articulado-extensivel-90cm-para-estetica-e-tatuagem-marca-lorben.webp",
+          "alt": "Luminária articulada branca com lupa e 120 LEDs",
+          "width": 640,
+          "height": 640
+        }
+      },
+      {
+        "id": "primer-smooth",
+        "name": "Primer preto Smooth Color · 60 ml",
+        "description": "Primer fixador de tinta para a etapa de preparação da sua pintura.",
+        "category": "tintas",
+        "store": "Mercado Livre",
+        "url": "https://meli.la/2qbfqru",
+        "image": {
+          "src": "https://images.tcdn.com.br/img/img_prod/599593/primer_60ml_preto_smooth_color_pintura_miniaturas_rpg_25462153_1_d415b0ed6548b6cf5e45d16843748886.jpg",
+          "alt": "Frasco de primer preto Smooth Color de 60 ml",
+          "width": 640,
+          "height": 640
+        }
+      },
+      {
+        "id": "pincel-keramik",
+        "name": "Pincel de precisão Keramik · nº 0",
+        "description": "Pincel redondo da série 305 para pintura artística e trabalho de detalhes.",
+        "category": "pinceis",
+        "store": "Mercado Livre",
+        "url": "https://meli.la/1qzLNpi",
+        "image": {
+          "src": "https://images.tcdn.com.br/img/img_prod/718862/pincel_de_precisao_redondo_keramik_pintura_artistica_305_n0_2223_1_acdded43ed0c1ffa82163e0e4eda4783.jpg",
+          "alt": "Pincel de precisão redondo Keramik 305 número 0",
+          "width": 640,
+          "height": 640
+        }
+      },
+      {
+        "id": "material-amazon",
+        "name": "Kit de tintas Vallejo · 48 cores",
+        "description": "Kit multicolorido Vallejo para pintura de miniaturas.",
+        "category": "tintas",
+        "store": "Amazon",
+        "url": "https://link.amazon/B0dtTFKsd",
+        "image": {
+          "src": "https://m.media-amazon.com/images/I/61AxnoYimrL._AC_SL1000_.jpg",
+          "alt": "Kit de tintas Vallejo · 48 cores",
+          "width": 522,
+          "height": 435
+        }
+      },
+      {
+        "id": "amazon-material-05",
+        "name": "Kit de tintas Vallejo · 48 cores",
+        "description": "Kit multicolorido Vallejo para pintura de miniaturas. Este link leva ao mesmo produto do outro card Vallejo com 48 cores.",
+        "category": "tintas",
+        "store": "Amazon",
+        "url": "https://link.amazon/B0bJPcLBr",
+        "image": {
+          "src": "https://m.media-amazon.com/images/I/61AxnoYimrL._AC_SL1000_.jpg",
+          "alt": "Kit de tintas Vallejo · 48 cores",
+          "width": 522,
+          "height": 435
+        }
+      },
+      {
+        "id": "amazon-material-01",
+        "name": "Vallejo 72299 · Game Color com 16 cores",
+        "description": "Conjunto acrílico de 16 cores Vallejo para figuras de fantasia, em frascos de 18 ml.",
+        "category": "tintas",
+        "store": "Amazon",
+        "url": "https://link.amazon/B03263iht",
+        "image": {
+          "src": "https://m.media-amazon.com/images/I/61lHBx+tfLL._AC_SL1000_.jpg",
+          "alt": "Vallejo 72299 · Game Color com 16 cores",
+          "width": 522,
+          "height": 401
+        }
+      },
+      {
+        "id": "amazon-material-02",
+        "name": "Vallejo Face/Skin Colors · 8 cores",
+        "description": "Conjunto de 8 tintas Vallejo para tons de pele, em frascos de 17 ml.",
+        "category": "tintas",
+        "store": "Amazon",
+        "url": "https://link.amazon/B01If5me3",
+        "image": {
+          "src": "https://m.media-amazon.com/images/I/51b3nMsW8VL._AC_SL1000_.jpg",
+          "alt": "Vallejo Face/Skin Colors · 8 cores",
+          "width": 300,
+          "height": 170
+        }
+      },
+      {
+        "id": "amazon-material-03",
+        "name": "Vallejo Model Color · Madeira e Couro",
+        "description": "Conjunto com 8 cores Vallejo para pintar madeira e couro, em frascos de 17 ml.",
+        "category": "tintas",
+        "store": "Amazon",
+        "url": "https://link.amazon/B08rMWtk0",
+        "image": {
+          "src": "https://m.media-amazon.com/images/I/517-Lo+LVdL._AC_SL1000_.jpg",
+          "alt": "Vallejo Model Color · Madeira e Couro",
+          "width": 300,
+          "height": 152
+        }
+      },
+      {
+        "id": "amazon-material-04",
+        "name": "Vallejo Game Color Wash · 8 cores",
+        "description": "Conjunto de 8 tintas de efeito wash Vallejo para sombreamento de miniaturas.",
+        "category": "tintas",
+        "store": "Amazon",
+        "url": "https://link.amazon/B0atlA4Ce",
+        "image": {
+          "src": "https://m.media-amazon.com/images/I/61JYa1fGqWL._AC_SL1500_.jpg",
+          "alt": "Vallejo Game Color Wash · 8 cores",
+          "width": 300,
+          "height": 151
+        }
+      },
+      {
+        "id": "amazon-material-06",
+        "name": "Vallejo · Set acrílico para wargames (16 cores)",
+        "description": "Conjunto de 16 tintas acrílicas Vallejo de alta pigmentação para modelos e miniaturas de wargame.",
+        "category": "tintas",
+        "store": "Amazon",
+        "url": "https://link.amazon/B0bQF1w3t",
+        "image": {
+          "src": "https://m.media-amazon.com/images/I/71jW9F7DTyL._AC_SL1500_.jpg",
+          "alt": "Vallejo · Set acrílico para wargames (16 cores)",
+          "width": 300,
+          "height": 231
+        }
+      },
+      {
+        "id": "amazon-material-07",
+        "name": "Vallejo Game Color Specialist · 16 cores",
+        "description": "Conjunto Specialist 72188 com 16 tintas Vallejo Game Color, em frascos de 18 ml.",
+        "category": "tintas",
+        "store": "Amazon",
+        "url": "https://link.amazon/B0aOTZvGt",
+        "image": {
+          "src": "https://m.media-amazon.com/images/I/717ZrU5xc-L._AC_SL1500_.jpg",
+          "alt": "Vallejo Game Color Specialist · 16 cores",
+          "width": 300,
+          "height": 233
+        }
+      },
+      {
+        "id": "amazon-material-08",
+        "name": "Vallejo · Set preto e branco (8 cores)",
+        "description": "Conjunto de tintas acrílicas Vallejo preto e branco com 8 frascos de 18 ml.",
+        "category": "tintas",
+        "store": "Amazon",
+        "url": "https://link.amazon/B0gF1UBus",
+        "image": {
+          "src": "https://m.media-amazon.com/images/I/61KSlLchsYL._AC_SL1500_.jpg",
+          "alt": "Vallejo · Set preto e branco (8 cores)",
+          "width": 300,
+          "height": 151
+        }
+      },
+      {
+        "id": "amazon-material-09",
+        "name": "Vallejo Xpress Color · Kit inicial com miniatura",
+        "description": "Conjunto inicial Vallejo Xpress com tintas, miniatura exclusiva, pincel sintético e guia passo a passo.",
+        "category": "tintas",
+        "store": "Amazon",
+        "url": "https://link.amazon/B00haC4VR",
+        "image": {
+          "src": "https://m.media-amazon.com/images/I/71wf19MPrDL._AC_SL1500_.jpg",
+          "alt": "Vallejo Xpress Color · Kit inicial com miniatura",
+          "width": 300,
+          "height": 229
+        }
+      },
+      {
+        "id": "amazon-material-10",
+        "name": "Vallejo True Metallic Metal · Copper Ancient",
+        "description": "Conjunto de 4 cores metálicas Vallejo Copper Ancient, com base, luz e sombra.",
+        "category": "tintas",
+        "store": "Amazon",
+        "url": "https://link.amazon/B0bqF3Sp0",
+        "image": {
+          "src": "https://m.media-amazon.com/images/I/61JTWelRkTL._AC_SL1350_.jpg",
+          "alt": "Vallejo True Metallic Metal · Copper Ancient",
+          "width": 255,
+          "height": 300
+        }
+      },
+      {
+        "id": "amazon-material-11",
+        "name": "Vallejo Model Color · Waffen-SS WWII",
+        "description": "Conjunto de 6 tintas Vallejo com cores militares históricas da Segunda Guerra Mundial.",
+        "category": "tintas",
+        "store": "Amazon",
+        "url": "https://link.amazon/B07Jc07bx",
+        "image": {
+          "src": "https://m.media-amazon.com/images/I/71p6SBkOnzL._AC_SL1417_.jpg",
+          "alt": "Vallejo Model Color · Waffen-SS WWII",
+          "width": 300,
+          "height": 189
+        }
+      },
+      {
+        "id": "amazon-material-15",
+        "name": "Vallejo · Ork Skin (4 cores)",
+        "description": "Conjunto de 4 tintas acrílicas verdes Orkskin da linha Vallejo Squidmar.",
+        "category": "tintas",
+        "store": "Amazon",
+        "url": "https://link.amazon/B06FhArPK",
+        "image": {
+          "src": "https://m.media-amazon.com/images/I/712-L9kQJlL._AC_SL1350_.jpg",
+          "alt": "Vallejo · Ork Skin (4 cores)",
+          "width": 254,
+          "height": 300
+        }
+      },
+      {
+        "id": "amazon-material-22",
+        "name": "Vallejo · Ork Skin (4 cores)",
+        "description": "Conjunto Vallejo Game Color Ork Skin com 4 tintas de 18 ml para miniaturas.",
+        "category": "tintas",
+        "store": "Amazon",
+        "url": "https://link.amazon/B03a7SGOf",
+        "image": {
+          "src": "https://m.media-amazon.com/images/I/61isGWDsS9L._AC_SL1350_.jpg",
+          "alt": "Vallejo · Ork Skin (4 cores)",
+          "width": 255,
+          "height": 300
+        }
+      },
+      {
+        "id": "amazon-material-12",
+        "name": "Vallejo Game Color · Gold NMM (4 cores)",
+        "description": "Conjunto de 4 cores acrílicas Vallejo para pintura de efeito dourado NMM em miniaturas.",
+        "category": "tintas",
+        "store": "Amazon",
+        "url": "https://link.amazon/B037PhgBT",
+        "image": {
+          "src": "https://m.media-amazon.com/images/I/61GBdxr4vtL._AC_SL1350_.jpg",
+          "alt": "Vallejo Game Color · Gold NMM (4 cores)",
+          "width": 255,
+          "height": 300
+        }
+      },
+      {
+        "id": "amazon-material-13",
+        "name": "Vallejo Model Color · Wargames Basics",
+        "description": "Conjunto Vallejo Wargames Basics com 8 cores para pintura de miniaturas.",
+        "category": "tintas",
+        "store": "Amazon",
+        "url": "https://link.amazon/B0dY8DXkV",
+        "image": {
+          "src": "https://m.media-amazon.com/images/I/61uzpX25qKL._AC_SL1500_.jpg",
+          "alt": "Vallejo Model Color · Wargames Basics",
+          "width": 300,
+          "height": 169
+        }
+      },
+      {
+        "id": "amazon-material-14",
+        "name": "Vallejo Game Color 72376 · Azul (4 cores)",
+        "description": "Conjunto de 4 tintas azuis Vallejo Game Color 72376, em frascos de 18 ml.",
+        "category": "tintas",
+        "store": "Amazon",
+        "url": "https://link.amazon/B0j8wAgbH",
+        "image": {
+          "src": "https://m.media-amazon.com/images/I/712SQjKspCL._AC_SL1500_.jpg",
+          "alt": "Vallejo Game Color 72376 · Azul (4 cores)",
+          "width": 254,
+          "height": 300
+        }
+      },
+      {
+        "id": "amazon-material-16",
+        "name": "Vallejo Weathering FX · Pigmentos Dust & Dirt",
+        "description": "Conjunto de 4 frascos de 35 ml de pigmentos Vallejo para efeitos de poeira e sujeira.",
+        "category": "cenarios",
+        "store": "Amazon",
+        "url": "https://link.amazon/B0iiloZS8",
+        "image": {
+          "src": "https://m.media-amazon.com/images/I/61Qbt0lsJ-L._AC_SL1250_.jpg",
+          "alt": "Vallejo Weathering FX · Pigmentos Dust & Dirt",
+          "width": 300,
+          "height": 260
+        }
+      },
+      {
+        "id": "amazon-material-17",
+        "name": "Vallejo Game Color · Pale Skin (4 cores)",
+        "description": "Conjunto de 4 cores Vallejo para tons de pele pálida, indicado para miniaturas.",
+        "category": "tintas",
+        "store": "Amazon",
+        "url": "https://link.amazon/B0hxSkss9",
+        "image": {
+          "src": "https://m.media-amazon.com/images/I/717ytzMM7vL._AC_SL1500_.jpg",
+          "alt": "Vallejo Game Color · Pale Skin (4 cores)",
+          "width": 254,
+          "height": 300
+        }
+      },
+      {
+        "id": "amazon-material-18",
+        "name": "Vallejo Game Color · Ultramarine (4 cores)",
+        "description": "Conjunto de 4 tintas Vallejo Ultramarine para miniaturas de fantasia, históricas e wargames.",
+        "category": "tintas",
+        "store": "Amazon",
+        "url": "https://link.amazon/B02CnD8i1",
+        "image": {
+          "src": "https://m.media-amazon.com/images/I/61F-Ma5D2HL._AC_SL1350_.jpg",
+          "alt": "Vallejo Game Color · Ultramarine (4 cores)",
+          "width": 255,
+          "height": 300
+        }
+      },
+      {
+        "id": "amazon-material-19",
+        "name": "Vallejo Game Color · Preto (4 cores)",
+        "description": "Conjunto de 4 tintas Vallejo pretas, em frascos de 18 ml.",
+        "category": "tintas",
+        "store": "Amazon",
+        "url": "https://link.amazon/B0h5ENgOd",
+        "image": {
+          "src": "https://m.media-amazon.com/images/I/61YRvxJJ29L._AC_SL1350_.jpg",
+          "alt": "Vallejo Game Color · Preto (4 cores)",
+          "width": 255,
+          "height": 300
+        }
+      },
+      {
+        "id": "amazon-material-20",
+        "name": "Vallejo Game Color 772380 · Cores sortidas",
+        "description": "Conjunto multicolorido Vallejo Game Color 772380 para pintura de miniaturas.",
+        "category": "tintas",
+        "store": "Amazon",
+        "url": "https://link.amazon/B0h2dtuO8",
+        "image": {
+          "src": "https://m.media-amazon.com/images/I/61YDikzWyRL._AC_SL1350_.jpg",
+          "alt": "Vallejo Game Color 772380 · Cores sortidas",
+          "width": 255,
+          "height": 300
+        }
+      },
+      {
+        "id": "amazon-material-21",
+        "name": "Vallejo Game Color · Conjunto acrílico",
+        "description": "Conjunto de tintas acrílicas Vallejo Game Color para miniaturas de fantasia, históricas e wargames.",
+        "category": "tintas",
+        "store": "Amazon",
+        "url": "https://link.amazon/B0cApduaF",
+        "image": {
+          "src": "https://m.media-amazon.com/images/I/612O1gIlqSL._AC_SL1350_.jpg",
+          "alt": "Vallejo Game Color · Conjunto acrílico",
+          "width": 255,
+          "height": 300
+        }
+      },
+      {
+        "id": "amazon-material-23",
+        "name": "Vallejo Game Color · Turquesa (4 cores)",
+        "description": "Conjunto Vallejo de 4 tintas turquesa Game Color em frascos de 18 ml.",
+        "category": "tintas",
+        "store": "Amazon",
+        "url": "https://link.amazon/B05ANULj7",
+        "image": {
+          "src": "https://m.media-amazon.com/images/I/61nlNmdFK9L._AC_SL1350_.jpg",
+          "alt": "Vallejo Game Color · Turquesa (4 cores)",
+          "width": 255,
+          "height": 300
+        }
+      },
+      {
+        "id": "amazon-material-24",
+        "name": "Vallejo Game Color · Dark Skin (4 cores)",
+        "description": "Conjunto Vallejo Dark Skin com 4 cores foscas para tons de pele escura em miniaturas.",
+        "category": "tintas",
+        "store": "Amazon",
+        "url": "https://link.amazon/B0deHP5gH",
+        "image": {
+          "src": "https://m.media-amazon.com/images/I/61VClQAmyhL._AC_SL1350_.jpg",
+          "alt": "Vallejo Game Color · Dark Skin (4 cores)",
+          "width": 255,
+          "height": 300
+        }
+      },
+      {
+        "id": "amazon-material-25",
+        "name": "Vallejo Game Color · Silver NMM (4 cores)",
+        "description": "Conjunto Vallejo de 4 cores prata NMM para miniaturas de fantasia e wargames.",
+        "category": "tintas",
+        "store": "Amazon",
+        "url": "https://link.amazon/B02YDHCNU",
+        "image": {
+          "src": "https://m.media-amazon.com/images/I/61g1KUt9LsL._AC_SL1350_.jpg",
+          "alt": "Vallejo Game Color · Silver NMM (4 cores)",
+          "width": 255,
+          "height": 300
+        }
+      },
+      {
+        "id": "amazon-material-26",
+        "name": "The Army Painter Speedpaint 2.0 · Most Wanted",
+        "description": "Conjunto Speedpaint Most Wanted com tintas, dois metálicos, medium e um pincel.",
+        "category": "tintas",
+        "store": "Amazon",
+        "url": "https://link.amazon/B06n76oIR",
+        "image": {
+          "src": "https://m.media-amazon.com/images/I/813zgLvtH4L._AC_SL1500_.jpg",
+          "alt": "The Army Painter Speedpaint 2.0 · Most Wanted",
+          "width": 300,
+          "height": 231
+        }
+      },
+      {
+        "id": "amazon-material-27",
+        "name": "The Army Painter Speedpaint 2.0 · Starter Set",
+        "description": "Kit inicial com 10 tintas acrílicas Speedpaint de 18 ml e pincel de primer.",
+        "category": "tintas",
+        "store": "Amazon",
+        "url": "https://link.amazon/B00dlAj70",
+        "image": {
+          "src": "https://m.media-amazon.com/images/I/81vWK15I2rL._AC_SL1500_.jpg",
+          "alt": "The Army Painter Speedpaint 2.0 · Starter Set",
+          "width": 300,
+          "height": 220
+        }
+      },
+      {
+        "id": "amazon-material-28",
+        "name": "The Army Painter GameMaster · Wandering Monsters",
+        "description": "Kit para miniaturas com 15 tintas Warpaints Fanatic, incluindo metálicas e wash, além de pincéis e miniatura.",
+        "category": "tintas",
+        "store": "Amazon",
+        "url": "https://link.amazon/B02w8XTtc",
+        "image": {
+          "src": "https://m.media-amazon.com/images/I/81CCK7zYZHL._AC_SL1500_.jpg",
+          "alt": "The Army Painter GameMaster · Wandering Monsters",
+          "width": 300,
+          "height": 300
+        }
+      },
+      {
+        "id": "amazon-material-29",
+        "name": "The Army Painter Warpaints Fanatic · 15 tintas",
+        "description": "Conjunto com 15 tintas acrílicas Warpaints Fanatic de 18 ml, primer, miniaturas e pincel.",
+        "category": "tintas",
+        "store": "Amazon",
+        "url": "https://link.amazon/B0dzKJs1u",
+        "image": {
+          "src": "https://m.media-amazon.com/images/I/81atQsaAnZL._AC_SL1500_.jpg",
+          "alt": "The Army Painter Warpaints Fanatic · 15 tintas",
+          "width": 522,
+          "height": 520
+        }
+      },
+      {
+        "id": "amazon-material-30",
+        "name": "The Army Painter · Wet Palette",
+        "description": "Paleta úmida para pintura de miniaturas, acompanha folhas e esponjas.",
+        "category": "acessorios",
+        "store": "Amazon",
+        "url": "https://link.amazon/B08mkIKhk",
+        "image": {
+          "src": "https://m.media-amazon.com/images/I/716Wa3h5EwL._AC_SL1500_.jpg",
+          "alt": "The Army Painter · Wet Palette",
+          "width": 300,
+          "height": 249
+        }
+      },
+      {
+        "id": "amazon-material-31",
+        "name": "The Army Painter Warpaints Air · Starter Set",
+        "description": "Kit inicial de tintas e primer à base de água para aerógrafo, para miniaturas.",
+        "category": "tintas",
+        "store": "Amazon",
+        "url": "https://link.amazon/B09Yqke3b",
+        "image": {
+          "src": "https://m.media-amazon.com/images/I/81IJePixOHL._AC_SL1500_.jpg",
+          "alt": "The Army Painter Warpaints Air · Starter Set",
+          "width": 300,
+          "height": 245
+        }
+      },
+      {
+        "id": "amazon-material-32",
+        "name": "The Army Painter Battlefields · Basing Set",
+        "description": "Kit de materiais para bases e cenários de miniaturas, com pedras, areia, grama e tufos.",
+        "category": "cenarios",
+        "store": "Amazon",
+        "url": "https://link.amazon/B06hahban",
+        "image": {
+          "src": "https://m.media-amazon.com/images/I/81slT4SEANL._AC_SL1500_.jpg",
+          "alt": "The Army Painter Battlefields · Basing Set",
+          "width": 300,
+          "height": 277
+        }
+      }
+    ]
+  },
+  "gallery": {
+    "title": "Momentos dos workshops",
+    "description": "Registros das aulas, da prática de pintura e das turmas reunidas.",
+    "images": [
+      {
+        "src": "/images/workshop-demonstracao.jpg",
+        "label": "Demonstração de pintura",
+        "alt": "Demonstração de pintura de uma miniatura em uma bancada com tintas, pincéis e luminária, acompanhada pelos participantes.",
+        "width": 1200,
+        "height": 1600
+      },
+      {
+        "src": "/images/workshop-pratica-grupo.jpg",
+        "label": "Prática em grupo",
+        "alt": "Participantes pintam miniaturas ao redor de uma bancada compartilhada com tintas e luminárias.",
+        "width": 1200,
+        "height": 1600
+      },
+      {
+        "src": "/images/workshop-turma-reunida.jpg",
+        "label": "Turma reunida",
+        "alt": "Foto de uma turma reunida, com participantes mostrando suas miniaturas pintadas.",
+        "width": 1200,
+        "height": 1600
+      },
+      {
+        "src": "/images/workshop-pintura-dragao.jpg",
+        "label": "Pintura de detalhes",
+        "alt": "Detalhe das mãos de uma pessoa pintando uma miniatura de dragão com um pincel.",
+        "width": 720,
+        "height": 407
+      },
+      {
+        "src": "/images/workshop-sala-aula.jpg",
+        "label": "Aprendizado na prática",
+        "alt": "Vista da sala com participantes pintando miniaturas em uma bancada e uma apresentação projetada ao fundo.",
+        "width": 720,
+        "height": 407
+      }
+    ]
+  }
+}
