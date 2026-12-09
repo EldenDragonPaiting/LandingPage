@@ -14,7 +14,13 @@ const cacheKey = createHash('sha256').update(fileURLToPath(new URL('.', import.m
 
 export default defineConfig(({ command }) => ({
   cacheDir: path.join(tmpdir(), 'elden-dragon-studio-vite', cacheKey),
-  server: { host: '127.0.0.1' },
+  server: {
+    host: '127.0.0.1',
+    watch: {
+      // Visual Studio locks its index files while the solution is open.
+      ignored: ['**/.vs/**'],
+    },
+  },
   plugins: [react(), materialSharingPlugin(), ...(command === 'serve' ? [localAdminPlugin()] : []), {
     name: 'validate-studio-content',
     buildStart() {
