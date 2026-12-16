@@ -1,9 +1,12 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
+import { setTimeout as delay } from 'node:timers/promises';
 import type { Connect, Plugin, ViteDevServer } from 'vite';
 import type { Course, CoursePoster, Material, StudioContent } from './src/types/studio';
+import { publicSiteUrl } from './src/data/site';
 import { isExternalUrl, validateStudioContent } from './src/lib/catalog';
+import { findProductPhoto, readProductPhotoUpload } from './vite.product-photos';
 import { createPublishBuild } from './vite.publish-build';
 
 const BODY_LIMIT = 12 * 1024 * 1024;
@@ -67,14 +70,60 @@ function safeSlug(value: string) {
   return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50) || 'banner';
 }
 
-async function writeJsonAtomically(filePath: string, value: StudioContent) {
+async function retryLockedFile(operation: () => Promise<void>) {
+  for (const wait of [25, 75, 150, 300]) {
+    try {
+      await operation();
+      return;
+    } catch (error) {
+      if (!['EPERM', 'EACCES', 'EBUSY'].includes((error as NodeJS.ErrnoException).code ?? '')) throw error;
+      await delay(wait);
+    }
+  }
+  await operation();
+}
+
+async function writeAtomically(filePath: string, value: string | Buffer) {
   const temporaryPath = `${filePath}.${randomUUID()}.tmp`;
-  await fs.writeFile(temporaryPath, `${JSON.stringify(value, null, 2)}\n`, 'utf8');
   try {
-    await fs.rename(temporaryPath, filePath);
+    await fs.writeFile(temporaryPath, value);
+    await retryLockedFile(() => fs.rename(temporaryPath, filePath));
   } catch (error) {
-    await fs.rm(temporaryPath, { force: true });
+    await fs.rm(temporaryPath, { force: true }).catch(() => undefined);
     throw error;
+  }
+}
+
+function writeJsonAtomically(filePath: string, value: StudioContent) {
+  return writeAtomically(filePath, `${JSON.stringify(value, null, 2)}\n`);
+}
+
+function localProductPhotoName(src?: string) {
+  if (!src) return;
+  try {
+    const site = new URL(publicSiteUrl);
+    const url = new URL(src, site);
+    if (url.origin === site.origin) return url.pathname.match(/^\/images\/products\/([a-z0-9][a-z0-9._-]*\.(?:jpe?g|png|webp))$/i)?.[1];
+  } catch { /* A malformed address does not identify a local file. */ }
+}
+
+async function removeUnusedProductPhoto(root: string, src: string | undefined, studio: StudioContent) {
+  const filename = localProductPhotoName(src);
+  if (!filename) return;
+  const sources = [
+    ...studio.materials.items.map(item => item.image?.src),
+    ...studio.hero.images.map(image => image.src),
+    ...(studio.gallery?.images.map(image => image.src) ?? []),
+  ];
+  if (sources.some(source => localProductPhotoName(source)?.toLowerCase() === filename.toLowerCase())) return;
+
+  try {
+    const expectedDirectory = path.join(await fs.realpath(root), 'public/images/products');
+    const directory = await fs.realpath(expectedDirectory);
+    if (path.relative(expectedDirectory, directory)) throw new Error('A pasta de fotos aponta para fora do local esperado.');
+    await retryLockedFile(() => fs.unlink(path.join(directory, filename)));
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
   }
 }
 
@@ -91,6 +140,8 @@ function installLocalAdmin(server: ViteDevServer): Connect.NextHandleFunction {
   const root = server.config.root;
   const studioPath = path.resolve(root, 'src/data/studio.json');
   const imageDirectory = path.resolve(root, 'public/images/courses');
+  const productImageDirectory = path.resolve(root, 'public/images/products');
+  let previousMutation = Promise.resolve();
 
   return async (request, response, next) => {
     const url = new URL(request.url ?? '/', 'http://localhost');
@@ -117,6 +168,12 @@ function installLocalAdmin(server: ViteDevServer): Connect.NextHandleFunction {
       return;
     }
 
+    let releaseMutation: (() => void) | undefined;
+    if (['POST', 'PUT', 'DELETE'].includes(request.method ?? '')) {
+      const pending = previousMutation;
+      previousMutation = new Promise<void>(resolve => { releaseMutation = resolve; });
+      await pending;
+    }
     try {
       if (url.pathname === '/__local_admin/studio' && request.method === 'GET') {
         const studio = JSON.parse(await fs.readFile(studioPath, 'utf8')) as StudioContent;
@@ -128,12 +185,20 @@ function installLocalAdmin(server: ViteDevServer): Connect.NextHandleFunction {
         if (request.method === 'DELETE' && materialMatch[1]) {
           const id = decodeURIComponent(materialMatch[1]);
           const studio = JSON.parse(await fs.readFile(studioPath, 'utf8')) as StudioContent;
+          const product = studio.materials.items.find(item => item.id === id);
+          if (!product) return sendJson(response, 404, { error: 'Produto não encontrado.' });
           const items = studio.materials.items.filter(item => item.id !== id);
-          if (items.length === studio.materials.items.length) return sendJson(response, 404, { error: 'Produto não encontrado.' });
           const nextStudio: StudioContent = { ...studio, materials: { ...studio.materials, items } };
           const errors = validateStudioContent(nextStudio);
           if (errors.length) return sendJson(response, 400, { error: errors.join('\n') });
           await writeJsonAtomically(studioPath, nextStudio);
+          try {
+            await removeUnusedProductPhoto(root, product.image?.src, nextStudio);
+          } catch (error) {
+            await writeJsonAtomically(studioPath, studio);
+            const detail = error instanceof Error ? error.message : 'Erro desconhecido.';
+            return sendJson(response, 500, { error: `Não foi possível excluir a foto do produto. ${detail}` });
+          }
           try {
             await createPublishBuild(root);
             return sendJson(response, 200, { saved: true, built: true, studio: nextStudio });
@@ -144,17 +209,20 @@ function installLocalAdmin(server: ViteDevServer): Connect.NextHandleFunction {
         }
         const creating = !materialMatch[1];
         if (request.method !== (creating ? 'POST' : 'PUT')) return sendJson(response, 405, { error: 'Método não permitido.' });
-        const body = await readJsonBody(request) as Partial<Record<keyof Material | 'newCategoryName', unknown>> | null;
+        const body = await readJsonBody(request) as Partial<Record<keyof Material | 'newCategoryName' | 'imageDataUrl', unknown>> | null;
         if (typeof body?.url !== 'string' || !isExternalUrl(body.url.trim())) {
           return sendJson(response, 400, { error: 'Informe um link HTTPS válido, sem usuário ou senha.' });
         }
         const productUrl = body.url.trim();
         const id = creating ? undefined : decodeURIComponent(materialMatch[1]);
         const studio = JSON.parse(await fs.readFile(studioPath, 'utf8')) as StudioContent;
-        if (!creating && !studio.materials.items.some(item => item.id === id)) return sendJson(response, 404, { error: 'Produto não encontrado.' });
-        let newProduct: Material | undefined;
+        const existingProduct = studio.materials.items.find(item => item.id === id);
+        if (!creating && !existingProduct) return sendJson(response, 404, { error: 'Produto não encontrado.' });
+        let product: Material;
         const categories = [...studio.materials.categories];
-        if (creating) {
+        if (existingProduct) {
+          product = { ...existingProduct, url: productUrl };
+        } else {
           if ([body.name, body.store, body.description, body.category].some(value => typeof value !== 'string' || !value.trim())) {
             return sendJson(response, 400, { error: 'Informe nome, loja, descrição e categoria do produto.' });
           }
@@ -173,20 +241,51 @@ function installLocalAdmin(server: ViteDevServer): Connect.NextHandleFunction {
           if (!categories.some(item => item.id === category)) {
             return sendJson(response, 400, { error: 'Selecione uma categoria cadastrada.' });
           }
-          newProduct = { id: `${safeSlug(name)}-${randomUUID()}`, name, store: (body.store as string).trim(),
+          product = { id: `${safeSlug(name)}-${randomUUID()}`, name, store: (body.store as string).trim(),
             description: (body.description as string).trim(), category, url: productUrl };
         }
         if (studio.materials.items.some(item => item.id !== id && item.url.trim() === productUrl)) {
           return sendJson(response, 409, { error: 'Este link já está cadastrado em outro produto.' });
         }
+        const hasUpload = body.imageDataUrl !== undefined;
+        const photo = hasUpload ? readProductPhotoUpload(body.imageDataUrl)
+          : product.image ? undefined : await findProductPhoto(productUrl);
+        if (hasUpload && !photo) {
+          return sendJson(response, 400, { error: 'Envie uma foto JPEG, PNG ou WebP válida com até 8 MB.' });
+        }
+        if (!photo && !product.image) {
+          return sendJson(response, 422, { error: 'Não foi possível buscar a foto no site da loja. Envie uma foto do produto para continuar.' });
+        }
+        let photoPath: string | undefined;
+        if (photo) {
+          const hash = createHash('sha256').update(product.id).update('\0').update(photo.bytes).digest('hex').slice(0, 20);
+          const filename = `${safeSlug(product.name)}-${hash}.${photo.extension}`;
+          photoPath = path.join(productImageDirectory, filename);
+          product.image = { src: `/images/products/${filename}`, alt: product.name, width: photo.width, height: photo.height };
+        }
         const nextStudio: StudioContent = {
           ...studio,
-          materials: { ...studio.materials, categories, items: newProduct ? [...studio.materials.items, newProduct]
-            : studio.materials.items.map(item => item.id === id ? { ...item, url: productUrl } : item) },
+          materials: { ...studio.materials, categories, items: creating ? [...studio.materials.items, product]
+            : studio.materials.items.map(item => item.id === id ? product : item) },
         };
         const errors = validateStudioContent(nextStudio);
         if (errors.length) return sendJson(response, 400, { error: errors.join('\n') });
-        await writeJsonAtomically(studioPath, nextStudio);
+        let removeOnFailure: string | undefined;
+        if (photoPath && photo) {
+          const alreadySaved = await fs.stat(photoPath).then(() => true, error => {
+            if (error.code === 'ENOENT') return false;
+            throw error;
+          });
+          await fs.mkdir(productImageDirectory, { recursive: true });
+          await writeAtomically(photoPath, photo.bytes);
+          if (!alreadySaved) removeOnFailure = photoPath;
+        }
+        try {
+          await writeJsonAtomically(studioPath, nextStudio);
+        } catch (error) {
+          if (removeOnFailure) await fs.rm(removeOnFailure, { force: true }).catch(() => undefined);
+          throw error;
+        }
         try {
           await createPublishBuild(root);
           return sendJson(response, 200, { saved: true, built: true, studio: nextStudio });
@@ -270,6 +369,8 @@ function installLocalAdmin(server: ViteDevServer): Connect.NextHandleFunction {
     } catch (error) {
       const statusCode = typeof error === 'object' && error && 'statusCode' in error ? Number((error as { statusCode: unknown }).statusCode) : 500;
       return sendJson(response, statusCode || 500, { error: error instanceof Error ? error.message : 'Erro ao processar o painel local.' });
+    } finally {
+      releaseMutation?.();
     }
   };
 }

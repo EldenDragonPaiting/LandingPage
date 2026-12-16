@@ -31,6 +31,11 @@ try {
   await fs.writeFile(path.join(dist, 'r/removed-product/index.html'), 'old seller redirect');
   await fs.mkdir(path.join(candidate, 'r/kept-product'), { recursive: true });
   await fs.writeFile(path.join(candidate, 'r/kept-product/index.html'), 'current seller redirect');
+  for (const directory of [candidate, dist]) await fs.mkdir(path.join(directory, 'images/products'), { recursive: true });
+  const removedPhoto = path.join(dist, 'images/products/removed.jpg');
+  await fs.writeFile(removedPhoto, 'old product photo');
+  await fs.writeFile(path.join(candidate, 'images/products/kept.png'), 'current product photo');
+  await fs.writeFile(path.join(dist, 'images/gallery.jpg'), 'an unrelated photo');
   const copyFile = fs.copyFile;
   try {
     fs.copyFile = async (from, to, ...options) => {
@@ -45,6 +50,7 @@ try {
   assert.equal(await fs.readFile(path.join(dist, 'assets/00-existing.js'), 'utf8'), 'previous asset');
   await assert.rejects(fs.stat(path.join(dist, 'assets/01-added.js')), { code: 'ENOENT' });
   assert.equal(await fs.readFile(path.join(dist, 'r/removed-product/index.html'), 'utf8'), 'old seller redirect');
+  assert.equal(await fs.readFile(removedPhoto, 'utf8'), 'old product photo');
   console.log('PASS a failed copy restores overwritten files and removes partial new assets');
 
   try {
@@ -64,7 +70,10 @@ try {
   console.log('PASS the entry point is published only after all resources are available');
   await assert.rejects(fs.stat(path.join(dist, 'r/removed-product/index.html')), { code: 'ENOENT' });
   assert.equal(await fs.readFile(path.join(dist, 'r/kept-product/index.html'), 'utf8'), 'current seller redirect');
-  console.log('PASS publishing removes stale product redirects without removing current shared pages');
+  await assert.rejects(fs.stat(removedPhoto), { code: 'ENOENT' });
+  assert.equal(await fs.readFile(path.join(dist, 'images/products/kept.png'), 'utf8'), 'current product photo');
+  assert.equal(await fs.readFile(path.join(dist, 'images/gallery.jpg'), 'utf8'), 'an unrelated photo');
+  console.log('PASS publishing removes obsolete product redirects and photos');
 } finally {
   if (path.dirname(path.resolve(fixture)) !== parent || !path.basename(fixture).startsWith('elden-publish-test-')) {
     throw new Error('Refusing to remove a directory outside the test fixture.');

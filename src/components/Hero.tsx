@@ -20,7 +20,6 @@ export function Hero({ brand, hero, courses }: { brand: StudioContent['brand']; 
             <a className="text-link" href="#materiais">Explorar materiais</a>
             {isExternalUrl(brand.instagramUrl) && <a className="text-link hero-instagram" href={brand.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label={`${brand.instagramHandle} no Instagram (abre em nova aba)`}><Instagram size={18} aria-hidden="true" />{brand.instagramHandle}</a>}
           </div>
-          {course && !isExternalUrl(course.enrollmentUrl) && <p className="hero-enrollment-pending">Inscrições em breve.</p>}
           {course && <div className="hero-event"><span className="mini-label">CURSO SELECIONADO</span><p><CalendarDays size={16} aria-hidden="true" />{formatCourseDate(course.date)}</p><p><MapPin size={16} aria-hidden="true" />{course.location}</p></div>}
         </div>
         <div className="hero-gallery">

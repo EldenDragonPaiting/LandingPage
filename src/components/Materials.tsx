@@ -7,10 +7,12 @@ import { MaterialShare } from './MaterialShare';
 const categoryIcons = { tintas: Palette, pinceis: Brush, equipamentos: LampDesk, cenarios: Layers3, acessorios: PackageOpen };
 
 export function Materials({ content }: { content: StudioContent['materials'] }) {
-  const [category, setCategory] = useState('all');
+  const [selectedCategory, setCategory] = useState('all');
   const [query, setQuery] = useState('');
   const items = uniqueMaterials(content.items);
-  const categories = content.categories;
+  const categoryIds = new Set(items.map(item => item.category));
+  const categories = content.categories.filter(group => categoryIds.has(group.id));
+  const category = categories.some(group => group.id === selectedCategory) ? selectedCategory : 'all';
   const visible = filterMaterials(items, category, query);
 
   return (
@@ -22,7 +24,7 @@ export function Materials({ content }: { content: StudioContent['materials'] }) 
         <div className="materials-grid">
           {visible.map(item => {
             const Icon = categoryIcons[item.category as keyof typeof categoryIcons] ?? PackageOpen;
-            const categoryName = content.categories.find(group => group.id === item.category)?.name ?? 'Materiais';
+            const categoryName = categories.find(group => group.id === item.category)?.name ?? 'Materiais';
             return <article className={`material-card category-${item.category}`} key={item.id}>
               <div className={`material-art${item.image ? ' has-image' : ''}`}>
                 {item.image ? <img src={item.image.src} alt={item.image.alt} width={item.image.width} height={item.image.height} loading="lazy" /> : <><span className="art-ring art-ring-outer" /><span className="art-ring art-ring-inner" /><Icon className="material-icon" size={56} strokeWidth={1.05} aria-hidden="true" /><span className="art-spark">✦</span></>}

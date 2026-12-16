@@ -31,19 +31,21 @@ npm run preview
 
 O build inclui a checagem de tipos e gera a pasta `dist`. A configuração herdada usa Vite 4.5 para permitir a execução no Node 16.16 instalado nesta máquina. Para uma instalação nova e para o Cloudflare, prefira Node 22, indicado em `.node-version`.
 
+Para testar o cadastro de fotos e a geração dos links pelo painel, use `node tests/local-admin.test.mjs`.
+
 O Vite também verifica datas, valores, links, categorias e IDs únicos antes de servir ou gerar o site. Se houver um erro de conteúdo, a mensagem informa o item a corrigir no JSON.
 
 ## Editar conteúdo
 
-Durante a execução local (`npm run dev` ou F5), abra **`/admin`**. O painel tem as seções **Cursos** e **Produtos**. Em **Produtos**, busque pelo nome ou loja, clique em **Editar link**, cole a URL HTTPS completa e use **Salvar e gerar versão para publicação**. O salvamento preserva o ID e os demais dados do produto, atualiza `src/data/studio.json` e gera `dist/`, incluindo o novo destino do link de compartilhamento. Links inválidos ou já usados por outro produto são recusados. **Cancelar** descarta a edição.
+Durante a execução local (`npm run dev` ou F5), abra **`/admin`**. O painel tem as seções **Cursos** e **Produtos**. Em **Produtos**, busque pelo nome ou loja, clique em **Editar link**, cole a URL HTTPS completa e use **Salvar e gerar versão para publicação**. Você também pode anexar uma nova foto. O salvamento preserva o ID do produto, atualiza `src/data/studio.json` e gera `dist/`, incluindo o novo destino do link de compartilhamento. Links inválidos ou já usados por outro produto são recusados. **Cancelar** descarta a edição.
 
 Publique a pasta `dist/` atualizada para aplicar a mudança no site público. O painel administrativo está disponível apenas no servidor local de desenvolvimento.
 
-Para cadastrar um produto, use **Produtos → Adicionar Produto**, preencha nome, loja, categoria, descrição e URL, e salve. O painel cria um ID próprio, acrescenta o card ao catálogo e gera sua página de compartilhamento em `dist/r/`. O novo card usa o ícone ilustrativo da categoria. Links já cadastrados são recusados.
+Para cadastrar um produto, use **Produtos → Adicionar Produto**, preencha nome, loja, categoria, descrição e URL, e salve. O painel tenta baixar a foto anunciada pela loja. Se a busca falhar, selecione um arquivo JPEG, PNG ou WebP de até 8 MB e salve novamente. A foto é gravada em `public/images/products/` e incluída em `dist/images/products/`. O card e a página em `dist/r/` usam essa mesma imagem.
 
 Os seletores **Loja** e **Categoria** oferecem **Outro** para informar um nome diferente. A loja e a categoria são salvas com o produto e ficam disponíveis nos próximos cadastros. Categorias com o mesmo nome, desconsiderando acentos e maiúsculas, são reutilizadas.
 
-Para remover um material, use **Produtos → Excluir** na linha do item e confirme. O painel remove o cadastro, atualiza a prévia e gera `dist/`, retirando também a página de redirecionamento do produto excluído. As categorias são preservadas. Publique a pasta atualizada para aplicar a exclusão ao site público e desativar o link compartilhado.
+Para remover um material, use **Produtos → Excluir** na linha do item e confirme. O painel remove o cadastro, atualiza a prévia e gera `dist/`, retirando também a página de redirecionamento do produto excluído. Se a foto em `public/images/products/` for usada apenas pelo produto excluído, ela será removida do projeto e de `dist/`. As categorias são preservadas. Publique a pasta atualizada para aplicar a exclusão ao site público e desativar o link compartilhado.
 
 O arquivo principal é **`src/data/studio.json`**:
 
@@ -71,7 +73,7 @@ Workshop de Pintura de Miniaturas, em 13/12/2026, das 14h às 18h, no Mancha Ate
 
 A segunda turma acontece em **20/12/2026, das 14h30 às 19h**, na **Arena BG**, Rua Lino Coutinho, 1791 — Ipiranga, São Paulo/SP, CEP 04207-002, ao lado do metrô Sacomã. Valor **R$ 180**, com **R$ 70 até 12/12** para reservar e **R$ 110 na entrada**. O ano também foi assumido como 2026. Cada turma tem sua própria data, local, preço e botão de inscrição. O segundo cartaz está em `public/images/workshop-miniaturas-sao-paulo.jpg`.
 
-Sorocaba usa o [formulário de inscrições](https://docs.google.com/forms/d/e/1FAIpQLSdlketXroDLqijbhqzUBbjeNkKtvH9fit9c7W2gjDfBQ-9rfQ/viewform). São Paulo permanece com `enrollmentUrl` vazio: o botão fica desabilitado e informa “Inscrições em breve”. Para liberar essa turma, preencha seu `enrollmentUrl` no JSON. O botão do topo acompanha a aba selecionada. Datas usam `AAAA-MM-DD` e horários `HH:MM`. Os cursos permanecem exibidos até serem removidos/atualizados no JSON; não há calendário ou sistema de reservas remoto.
+Sorocaba usa o [formulário de inscrições](https://docs.google.com/forms/d/e/1FAIpQLSdlketXroDLqijbhqzUBbjeNkKtvH9fit9c7W2gjDfBQ-9rfQ/viewform). O botão de inscrição da turma de São Paulo fica desabilitado enquanto `enrollmentUrl` estiver vazio. Para liberar essa turma, preencha seu `enrollmentUrl` no JSON. O botão do topo acompanha a aba selecionada. Datas usam `AAAA-MM-DD` e horários `HH:MM`. Os cursos permanecem exibidos até serem removidos/atualizados no JSON; não há calendário ou sistema de reservas remoto.
 
 ### Link de Materiais
 
@@ -85,7 +87,7 @@ O link usa o domínio público da página aberta, com o caminho `/r/<id-do-mater
 
 O build gera **`dist/r/<id>/index.html`** para cada produto, com nome, descrição, loja e imagem nos metadados Open Graph. Publique a pasta `dist` completa, incluindo `r`. Não edite os arquivos gerados: atualize o JSON e execute `npm run build`. Mantenha os IDs dos materiais para preservar links já compartilhados. Produtos removidos em um build novo deixam de ter página; o `r/404.html` informa link indisponível. O [Cloudflare Pages usa essa página por diretório antes do fallback da aplicação](https://developers.cloudflare.com/pages/configuration/serving-pages/).
 
-Os dados para a prévia ficam no HTML, sem depender da execução de React, com URL pública do produto e imagem absoluta. A exibição efetiva de foto e título depende do aplicativo de mensagens, de seu cache e do acesso à imagem externa. Confira a prévia do WhatsApp depois da publicação. A prévia local avisa para publicar a nova versão antes de enviar o link: mudar o endereço no texto não atualiza o site público. O texto usa título em negrito, loja, endereço em linha separada e aviso curto de afiliado em itálico. Não inclui preços nem descontos, pois não estão cadastrados no catálogo.
+Os dados para a prévia ficam no HTML, sem depender da execução de React, com URL pública do produto e imagem absoluta. A exibição efetiva de foto e título depende do aplicativo de mensagens, de seu cache e do acesso ao endereço da imagem. Confira a prévia do WhatsApp depois da publicação. A prévia local avisa para publicar a nova versão antes de enviar o link: mudar o endereço no texto não atualiza o site público. O texto usa título em negrito, loja, endereço em linha separada e aviso curto de afiliado em itálico. Não inclui preços nem descontos, pois não estão cadastrados no catálogo.
 
 ## Publicar no GitHub e Cloudflare Pages
 

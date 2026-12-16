@@ -9,9 +9,25 @@ type Props = {
   onBusyChange: (busy: boolean) => void;
 };
 
-type ProductEditor = Pick<Material, 'name' | 'store' | 'category' | 'description' | 'url'> & { id?: string; otherStore?: string; otherCategory?: string };
+type ProductEditor = Pick<Material, 'name' | 'store' | 'category' | 'description' | 'url'> & {
+  id?: string;
+  otherStore?: string;
+  otherCategory?: string;
+  photo?: File;
+};
 
 const OTHER_OPTION = '__other__';
+const PHOTO_LIMIT = 8 * 1024 * 1024;
+
+function readPhoto(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => typeof reader.result === 'string' ? resolve(reader.result) : reject();
+    reader.onerror = () => reject();
+    reader.onabort = () => reject();
+    reader.readAsDataURL(file);
+  });
+}
 
 export function ProductLinksAdmin({ studio, onSaved, onBusyChange }: Props) {
   const [editor, setEditor] = useState<ProductEditor>();
@@ -51,15 +67,25 @@ export function ProductLinksAdmin({ studio, onSaved, onBusyChange }: Props) {
     if (creating && [editor.name, editor.store, editor.category, editor.description].some(value => !value.trim())) {
       return setNotice({ text: 'Informe nome, loja, descrição e categoria do produto.', error: true });
     }
+    if (editor.photo && (editor.photo.size === 0 || editor.photo.size > PHOTO_LIMIT || !['image/jpeg', 'image/png', 'image/webp'].includes(editor.photo.type))) {
+      return setNotice({ text: 'Selecione uma foto JPEG, PNG ou WebP válida com até 8 MB.', error: true });
+    }
     setSaving(true);
     onBusyChange(true);
-    setNotice({ text: 'Salvando o link e gerando a versão para publicação…' });
+    setNotice({ text: !editor.photo && !product?.image
+      ? 'Buscando a foto no site da loja e preparando a publicação…'
+      : 'Salvando o produto e gerando a versão para publicação…' });
     try {
+      const imageDataUrl = editor.photo ? await readPhoto(editor.photo).catch(() => undefined) : undefined;
+      if (editor.photo && !imageDataUrl) {
+        setNotice({ text: 'Não foi possível ler a foto selecionada. Selecione o arquivo novamente.', error: true });
+        return;
+      }
       const response = await fetch(creating ? '/__local_admin/materials' : `/__local_admin/materials/${encodeURIComponent(editor.id!)}`, {
         method: creating ? 'POST' : 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(creating ? { name: editor.name.trim(), store, category: editor.category, newCategoryName,
-          description: editor.description.trim(), url } : { url }),
+          description: editor.description.trim(), url, imageDataUrl } : { url, imageDataUrl }),
       });
       const result = await response.json() as { studio?: StudioContent; saved?: boolean; built?: boolean; error?: string };
       if (result.studio) onSaved(result.studio);
@@ -71,7 +97,7 @@ export function ProductLinksAdmin({ studio, onSaved, onBusyChange }: Props) {
         setNotice({ text: result.error ?? 'Não foi possível salvar o link e gerar a versão para publicação.', error: true });
         return;
       }
-      setNotice({ text: 'Link salvo. A prévia e os links de compartilhamento foram atualizados em dist/. Publique a nova versão para atualizar o site público.' });
+      setNotice({ text: 'Produto salvo. A prévia e os links de compartilhamento foram atualizados em dist/. Publique a nova versão para atualizar o site público.' });
     } catch {
       setNotice({ text: 'Não foi possível concluir o salvamento. Confira se o servidor local continua ativo e recarregue o painel para verificar o link salvo.', error: true });
     } finally {
@@ -81,7 +107,7 @@ export function ProductLinksAdmin({ studio, onSaved, onBusyChange }: Props) {
   }
 
   async function deleteProduct(item: Material) {
-    if (saving || !window.confirm(`Excluir o produto "${item.name}"? Ele será removido da lista de materiais e seu link de compartilhamento ficará indisponível após publicar a nova versão.`)) return;
+    if (saving || !window.confirm(`Excluir o produto "${item.name}"? Uma foto local usada apenas por este produto também será apagada. O link de compartilhamento ficará indisponível após publicar a nova versão.`)) return;
     setSaving(true);
     onBusyChange(true);
     setNotice({ text: 'Excluindo o produto e gerando a versão para publicação…' });
@@ -123,9 +149,16 @@ export function ProductLinksAdmin({ studio, onSaved, onBusyChange }: Props) {
             <label className="admin-field admin-field-full"><span>Descrição</span><textarea required rows={3} value={editor.description} onChange={event => setEditor({ ...editor, description: event.target.value })} disabled={saving} placeholder="Uma breve descrição para o card do produto." /></label>
           </>}
           <label className="admin-field admin-field-full"><span>Link do produto</span><input autoFocus={!!editor.id} required type="url" value={editor.url} onChange={event => setEditor({ ...editor, url: event.target.value })} placeholder="https://…" disabled={saving} /><small>Cole o link completo da loja, incluindo os parâmetros de afiliado.</small></label>
+          <label className="admin-field admin-field-full">
+            <span>Foto do produto</span>
+            <input type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="product-photo-help" onChange={event => setEditor({ ...editor, photo: event.target.files?.[0] })} disabled={saving} />
+            <small id="product-photo-help">{product?.image
+              ? 'Selecione um arquivo para trocar a foto cadastrada.'
+              : 'O painel busca a foto pelo link ao salvar. Você também pode selecionar um arquivo JPEG, PNG ou WebP de até 8 MB.'}</small>
+          </label>
         </div>
       </section>
-      <div className="admin-form-actions"><button className="admin-button admin-button-quiet" type="button" onClick={closeEditor} disabled={saving}>Cancelar</button><button className="admin-button admin-button-primary" type="submit" disabled={saving}><Save size={17} />{saving ? 'Gerando versão…' : 'Salvar e gerar versão para publicação'}</button></div>
+      <div className="admin-form-actions"><button className="admin-button admin-button-quiet" type="button" onClick={closeEditor} disabled={saving}>Cancelar</button><button className="admin-button admin-button-primary" type="submit" disabled={saving}><Save size={17} />{saving ? 'Salvando…' : 'Salvar e gerar versão para publicação'}</button></div>
     </form> : <section className="admin-list" aria-labelledby="product-list-title">
       <div className="admin-list-heading"><h2 id="product-list-title">Links de produtos</h2><p>{products.length} de {studio.materials.items.length} produtos</p></div>
       <label className="admin-field admin-product-search"><span>Buscar produto</span><input type="search" placeholder="Nome, loja ou descrição…" value={query} onChange={event => setQuery(event.target.value)} /></label>

@@ -111,10 +111,13 @@ check('every product exposes WhatsApp and copy controls while keeping its origin
   assert.equal((html.match(/>WhatsApp<\/a>/g) ?? []).length, count);
   assert.equal((html.match(/class="store-link"/g) ?? []).length, count);
 });
-check('configured empty categories remain selectable beside populated categories', () => {
+check('category filters appear only when a category has a material', () => {
   const content = { ...studio.materials, categories: [...studio.materials.categories, { id: 'empty', name: 'Sem materiais' }] };
   const html = renderToStaticMarkup(createElement(Materials, { content }));
-  assert.match(html, /<button[^>]*>Sem materiais<\/button>/);
+  assert.doesNotMatch(html, /<button[^>]*>Sem materiais<\/button>/);
+  assert.match(html, /<button[^>]*>Pincéis<\/button>/);
+  const withMaterial = { ...content, items: [...content.items, { ...fixtures[0], category: 'empty', url: 'https://example.com/new-brush' }] };
+  assert.match(renderToStaticMarkup(createElement(Materials, { content: withMaterial })), /<button[^>]*>Sem materiais<\/button>/);
 });
 check('included classroom paints are grouped under materials, not take-home gifts', () => {
   const html = renderToStaticMarkup(createElement(Courses, { courses: studio.courses }));
@@ -169,7 +172,8 @@ check('São Paulo tab links to its own course details while course enrollment re
   assert.ok(html.includes(`href="#title-${studio.courses[1].id}"`));
   const courseHtml = renderToStaticMarkup(createElement(Courses, { courses: [studio.courses[1]] }));
   assert.match(courseHtml, /<button[^>]*disabled[^>]*>[\s\S]*?Inscrições<\/button>/);
-  assert.match(html, /Inscrições em breve/);
+  assert.doesNotMatch(html, /Inscrições em breve/);
+  assert.doesNotMatch(courseHtml, /Inscrições em breve/);
   assert.doesNotMatch(html, /href="https:\/\/docs\.google\.com\/forms/);
   assert.match(html, /20 de dezembro de 2026/);
 });

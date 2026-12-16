@@ -24,21 +24,36 @@ async function buildFiles(directory: string, relative = ''): Promise<string[]> {
   return files;
 }
 
+function publishedFileKey(filename: string) {
+  return process.platform === 'win32' ? filename.toLowerCase() : filename;
+}
+
+async function obsoleteFiles(dist: string, folder: string, pattern: RegExp, current: Set<string>) {
+  try {
+    const directory = await fs.realpath(path.join(dist, folder));
+    if (path.relative(path.join(await fs.realpath(dist), folder), directory)) {
+      throw new Error('A pasta de publicação aponta para fora do local esperado.');
+    }
+    return (await buildFiles(directory))
+      .filter(filename => pattern.test(filename))
+      .map(filename => path.join(folder, filename))
+      .filter(filename => !current.has(publishedFileKey(filename)));
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+    return [];
+  }
+}
+
 export async function promotePublishBuild(candidate: string, dist: string) {
   const files = await buildFiles(candidate);
   if (!files.includes('index.html')) throw new Error('A versão gerada não contém index.html.');
   // Keep the old entry point usable until every new asset has been copied.
   files.sort((left, right) => Number(left === 'index.html') - Number(right === 'index.html') || left.localeCompare(right));
-  let staleSharedPages: string[] = [];
-  try {
-    const previousSharedFiles = await buildFiles(path.join(dist, 'r'));
-    staleSharedPages = previousSharedFiles
-      .filter(filename => /^[a-zA-Z0-9_-]+[\\/]index\.html$/.test(filename))
-      .map(filename => path.join('r', filename))
-      .filter(filename => !files.includes(filename));
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
-  }
+  const current = new Set(files.map(publishedFileKey));
+  const stale = [
+    ...await obsoleteFiles(dist, 'r', /^[a-zA-Z0-9_-]+[\\/]index\.html$/, current),
+    ...await obsoleteFiles(dist, path.join('images', 'products'), /^[a-z0-9][a-z0-9._-]*\.(?:jpe?g|png|webp)$/i, current),
+  ];
   const backup = await fs.mkdtemp(path.join(tmpdir(), 'elden-publish-backup-'));
   const changed: { destination: string; previous?: string }[] = [];
   let retainBackup = false;
@@ -58,7 +73,7 @@ export async function promotePublishBuild(candidate: string, dist: string) {
       changed.push({ destination, previous: existed ? previous : undefined });
       await fs.copyFile(path.join(candidate, filename), destination);
     }
-    for (const filename of staleSharedPages) {
+    for (const filename of stale) {
       const destination = path.join(dist, filename);
       const previous = path.join(backup, filename);
       await fs.mkdir(path.dirname(previous), { recursive: true });

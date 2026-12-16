@@ -56,8 +56,6 @@ h1, h2, h3, h4, p, figure { margin: 0; }
 .button-dark { background: var(--dark); color: #fff6e7; }
 .button:disabled { opacity: .55; cursor: not-allowed; }
 .button:disabled:hover { transform: none; background: var(--gold); }
-.hero-enrollment-pending { margin-top: 13px; color: #d3c6b8; font-size: 14px; line-height: 1.7; }
-.enrollment-pending { margin-top: 12px; color: #75634c; font-size: 14px; text-align: center; line-height: 1.7; }
 .text-link { font-size: 14px; color: #f5e7d0; text-decoration: underline; text-underline-offset: 6px; text-decoration-color: #e9bd7966; padding-block: 12px; }
 .text-link:hover { color: var(--gold); }
 .hero-instagram { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }

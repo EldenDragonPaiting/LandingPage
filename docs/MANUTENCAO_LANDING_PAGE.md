@@ -62,7 +62,7 @@ O catálogo tem **42 cards e 42 URLs distintas**. Links diferentes permanecem co
 - **Bangstore:** 1
 - **Amazon:** 33
 
-**Fotos:** os 42 cards têm imagem cadastrada. As imagens usam CDNs das lojas e de páginas de produto correspondentes; confira se cada endereço continua disponível ao atualizar o catálogo.
+**Fotos:** os 42 cards desta tabela usam imagens hospedadas nas lojas ou em CDNs. As novas fotos salvas pelo painel ficam em `public/images/products/`.
 
 As categorias existentes são:
 
@@ -141,7 +141,7 @@ O endereço que chegou truncado, https://link.amazo…, não foi incluído. Se a
 
 ### Imagens de produtos
 
-O componente exibe imagem quando existe o objeto image do material. Um material novo deve conter src, alt, width e height. Confirme que a imagem representa o anúncio do link e use dimensões proporcionais reais. Não invente produto ou foto. As fotos de produto atualmente referenciam CDNs externas; alterações nesses endereços podem exigir atualização do JSON.
+Ao salvar um produto novo, o painel busca a foto no link da loja. Se a loja não fornecer uma foto utilizável, anexe um JPEG, PNG ou WebP de até 8 MB no campo **Foto do produto**. O painel grava o arquivo em `public/images/products/`, preenche o objeto `image` no catálogo e copia a foto para `dist/images/products/` durante a geração. O card e a página de compartilhamento usam a imagem do catálogo.
 
 As imagens dos cards ficam limitadas por um quadro com altura máxima, mantendo a proporção inteira do produto. O selo da categoria ocupa uma faixa própria abaixo da imagem para não cobri-la.
 
